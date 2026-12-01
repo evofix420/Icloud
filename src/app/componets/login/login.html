@@ -1,0 +1,181 @@
+<div class="page-wrapper">
+  <div class="page-wrapper">
+  <!-- Barra superior -->
+  <header class="top-bar">
+    <div class="brand-header">
+      <!-- Reemplaza este SVG por tu logo superior -->
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+      </svg>
+      <span class="brand-text">{{ brandHeaderTitle }}</span>
+    </div>
+
+    <button type="button" class="menu-dots" aria-label="Opciones">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Tarjeta flotante central -->
+  <main class="main-area">
+    <div class="login-card">
+      <!-- Anillo de puntos + Logo central GPS -->
+      <div class="logo-ring-wrapper">
+        <svg class="dots-svg" viewBox="0 0 140 140">
+          <circle
+            *ngFor="let dot of dots"
+            [attr.cx]="dot.cx"
+            [attr.cy]="dot.cy"
+            [attr.r]="dot.r"
+            [attr.fill]="dot.color"
+          />
+        </svg>
+
+        <!-- Logo central (reemplaza por tu <img> o SVG) -->
+      <div class="center-logo">
+        <svg viewBox="0 0 24 24" fill="#1d1d1f">
+          <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+        </svg>
+      </div>
+    </div>
+
+      <!-- Título -->
+      <h1 class="login-title">
+        Inicia sesión en tu cuenta de<br />{{ accountName }}
+      </h1>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- PASO 1: Solo correo o número telefónico -->
+        <ng-container *ngIf="step === 'email'">
+          <div class="single-input-box">
+            <div class="input-field">
+              <input
+                id="emailStep1"
+                type="text"
+                formControlName="emailOrPhone"
+                placeholder=" "
+                autocomplete="username"
+                (keyup.enter)="goToPasswordStep()"
+              />
+              <label for="emailStep1">Correo o número telefónico</label>
+            </div>
+          </div>
+
+          <div class="create-row">
+            <a href="#" class="blue-link">Crear tu cuenta de Apple</a>
+          </div>
+
+          <!-- Bloque informativo de privacidad -->
+          <div class="privacy-notice">
+            <svg class="privacy-icon" viewBox="0 0 28 24" fill="none">
+              <circle cx="9" cy="7" r="3.5" fill="#0071e3"/>
+              <path d="M2.5 19c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6" fill="#0071e3"/>
+              <circle cx="19" cy="8" r="3" fill="#a2c8f5"/>
+              <path d="M14.5 19c0-2.8 2.2-5 5-5s5 2.2 5 5" fill="#a2c8f5"/>
+            </svg>
+            <p>
+              La información de tu cuenta de Apple se usa para permitirte iniciar sesión y acceder a tus detalles. Apple guarda ciertos detalles para fines de seguridad, apoyo y reportaje. Si aceptas, Apple también podrá usar la información de tu cuenta de Apple para enviarte correos electrónicos y comunicaciones, lo que incluye contenido basado en tu uso de los servicios de Apple.
+              <a href="#" class="blue-link">Consulta cómo se utiliza tu información...</a>
+            </p>
+          </div>
+
+          <!-- Dos botones en fila -->
+          <div class="step1-actions">
+            <button
+              type="button"
+              class="btn-primary-half"
+              [disabled]="!isEmailValid"
+              (click)="goToPasswordStep()"
+            >
+              Continuar
+            </button>
+
+            <div class="secondary-action-col">
+              <button type="button" class="btn-dark-half">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15">
+                  <path d="M6 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6zm4 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                </svg>
+                <span>Iniciar sesión con el iPhone</span>
+              </button>
+              <span class="sub-hint">Se requiere un dispositivo con iOS 17 o posterior.</span>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- PASO 2: Correo + Contraseña -->
+        <ng-container *ngIf="step === 'password'">
+          <div class="input-group-box">
+            <div class="input-field">
+              <input
+                id="emailStep2"
+                type="text"
+                formControlName="emailOrPhone"
+                placeholder=" "
+                autocomplete="username"
+              />
+              <label for="emailStep2">Correo o número de teléfono</label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="input-field">
+              <input
+                id="passwordStep2"
+                type="password"
+                formControlName="password"
+                placeholder=" "
+                autocomplete="current-password"
+                autofocus
+              />
+              <label for="passwordStep2">Contraseña</label>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="custom-checkbox">
+              <input type="checkbox" formControlName="keepSignedIn" />
+              <span class="checkmark">
+                <svg viewBox="0 0 12 10" fill="none">
+                  <path d="M1.5 5.5L4.5 8.5L10.5 1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="checkbox-label">Mantener sesión iniciada</span>
+            </label>
+          </div>
+
+          <div class="forgot-row">
+            <a href="#" class="blue-link">
+              ¿Has olvidado la contraseña? <span class="arrow">↗</span>
+            </a>
+            <button type="button" class="change-user-btn" (click)="backToEmailStep()">
+              Cambiar usuario
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="loginForm.invalid"
+          >
+            Iniciar sesión
+          </button>
+        </ng-container>
+      </form>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="footer-content">
+      <nav class="footer-links">
+        <a href="#">Estado del sistema</a>
+        <span class="sep">|</span>
+        <a href="#">Política de privacidad</a>
+        <span class="sep">|</span>
+        <a href="#">Términos y condiciones</a>
+      </nav>
+      <p class="copyright">{{ copyrightText }}</p>
+    </div>
+  </footer>
+</div>
